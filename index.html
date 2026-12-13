@@ -194,7 +194,7 @@ td{padding:11px 13px;vertical-align:middle;}
   letter-spacing:.05em;white-space:nowrap;
 }
 .tag-hi{background:var(--amber-lt);border:1px solid #F6C07A;color:var(--amber);}
-.tag-ex{background:var(--red-lt);border:1px solid #EFAAAA;color:var(--red);}
+.tag-ex{background:var(--red-lt);border:1px solid #EFAAAA;color:var(--red);display:inline-block;text-align:center;line-height:1.1;}
 .alloc-v{font-family:'DM Mono',monospace;font-size:13px;color:var(--ink-mid);}
 .type-pill{
   display:inline-block;background:var(--surface-2);border:1px solid var(--border);
@@ -589,8 +589,10 @@ button[onclick^="download_"]{
   line-height:1.43!important;
 }
 .weekly-metrics-section .metric-card.metric-most strong{
-  font-size:clamp(26px,2.25vw,36px)!important;
+  font-size:clamp(17px,1.65vw,24px)!important;
   letter-spacing:-.035em!important;
+  line-height:1.15!important;
+  overflow-wrap:anywhere;
 }
 .weekly-metrics-section .metric-card.metric-most .m-label{
   letter-spacing:.12em!important;
@@ -1758,7 +1760,7 @@ let sortCol=0, sortDir=1, curFilter='all';
 
 function yC(y){return y>=50?'yield-ex':y>=20?'yield-hi':'';}
 function yTag(y){
-  if(y>=50) return '<span class="tag tag-ex">VERY HIGH</span>';
+  if(y>=50) return '<span class="tag tag-ex">VERY<br>HIGH</span>';
   if(y>=20) return '<span class="tag tag-hi">HIGH</span>';
   return '';
 }
